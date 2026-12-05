@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "shared_max_hearts-gametest",
+  "version": "1.0.0",
+  "name": "Shared Max Hearts game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.frequin.sharedmaxhearts.gametest.SmokeGameTests"
+    ]
+  },
+  "depends": {
+    "shared_max_hearts": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

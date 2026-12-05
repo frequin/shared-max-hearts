@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "shared_max_hearts",
+  "version": "${version}",
+
+  "name": "Shared Max Hearts",
+  "description": "A shared, limited pool of max hearts for the whole team. Every death costs hearts; Life Crystals bring them back; at zero the game is over.",
+  "authors": [
+    "Florent Requin"
+  ],
+  "contact": {
+    "homepage": "https://github.com/frequin/shared-max-hearts",
+    "sources": "https://github.com/frequin/shared-max-hearts",
+    "issues": "https://github.com/frequin/shared-max-hearts/issues"
+  },
+
+  "license": "MIT",
+
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.frequin.sharedmaxhearts.SharedMaxHearts"
+    ],
+    "client": [
+      "io.github.frequin.sharedmaxhearts.SharedMaxHeartsClient"
+    ]
+  },
+  "mixins": [
+    "shared_max_hearts.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}"
+  }
+}
