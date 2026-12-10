@@ -33,10 +33,13 @@ public final class DeathLoss {
 
 	/**
 	 * Applies the loss for this death and tells the Team. Returns the before/after values
-	 * (e.g. for the death screen line), or empty when the death cost nothing.
+	 * (e.g. for the death screen line), or empty when the death cost nothing (always in hardcore).
 	 */
 	public static Optional<Change> onDeath(ServerPlayer player) {
 		MinecraftServer server = player.level().getServer();
+		if (Hardcore.isOn(server)) {
+			return Optional.empty();
+		}
 		int loss = lossFor(server, player.level().getDifficulty());
 		MaxHearts before = TeamMaxHearts.get(server);
 		MaxHearts after = before.minus(loss);

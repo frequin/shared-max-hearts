@@ -39,9 +39,9 @@ public final class GameOver {
 		}
 	}
 
-	/** Whether the world is in Game Over. */
+	/** Whether the mod enforces Game Over now. Never in hardcore, where vanilla death rules apply. */
 	public static boolean isOver(MinecraftServer server) {
-		return TeamMaxHearts.get(server).gameOver();
+		return !Hardcore.isOn(server) && TeamMaxHearts.get(server).gameOver();
 	}
 
 	/**

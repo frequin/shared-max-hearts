@@ -69,11 +69,16 @@ public final class TeamMaxHearts {
 
 	/**
 	 * Sets the player's base max health to the value; effects and item bonuses stay on top.
-	 * Current health is brought down at once (no damage); it is never raised.
+	 * Current health is brought down at once (no damage); it is never raised. In hardcore the mod is
+	 * inactive: the base stays vanilla.
 	 */
 	static void applyTo(ServerPlayer player, MaxHearts value) {
 		AttributeInstance maxHealth = player.getAttribute(Attributes.MAX_HEALTH);
 		if (maxHealth == null) {
+			return;
+		}
+		if (Hardcore.isOn(player.level().getServer())) {
+			maxHealth.setBaseValue(maxHealth.getAttribute().value().getDefaultValue());
 			return;
 		}
 		// The attribute cannot go below 1; at 0 the world is in Game Over and players are spectators.

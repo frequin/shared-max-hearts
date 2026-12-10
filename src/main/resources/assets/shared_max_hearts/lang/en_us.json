@@ -26,5 +26,8 @@
   "item.shared_max_hearts.life_crystal": "Life Crystal",
   "shared_max_hearts.life_crystal.tooltip": "Hold right click: +1 Max Heart for all players",
   "shared_max_hearts.life_crystal.used": "%s used a Life Crystal: Max Hearts %s → %s",
-  "shared_max_hearts.life_crystal.at_cap": "Max Hearts already at the cap"
+  "shared_max_hearts.life_crystal.at_cap": "Max Hearts already at the cap",
+  "shared_max_hearts.command.get.hardcore": "Max Hearts: inactive in hardcore",
+  "shared_max_hearts.command.set.hardcore": "Command inactive in hardcore",
+  "shared_max_hearts.life_crystal.hardcore": "The Life Crystal is inactive in hardcore"
 }

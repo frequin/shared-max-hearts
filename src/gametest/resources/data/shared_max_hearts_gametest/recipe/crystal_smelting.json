@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "minecraft:echo_shard",
+  "result": {
+    "id": "shared_max_hearts:life_crystal"
+  }
+}

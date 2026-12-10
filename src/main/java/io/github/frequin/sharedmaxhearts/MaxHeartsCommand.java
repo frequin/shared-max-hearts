@@ -19,10 +19,12 @@ public final class MaxHeartsCommand {
 	private static final String KEY = SharedMaxHearts.MOD_ID + ".command";
 	public static final String GET_KEY = KEY + ".get";
 	public static final String GET_GAME_OVER_KEY = GET_KEY + ".game_over";
+	public static final String GET_HARDCORE_KEY = GET_KEY + ".hardcore";
 	public static final String SET_KEY = KEY + ".set";
 	public static final String SET_GAME_OVER_KEY = SET_KEY + ".game_over";
 	public static final String SET_GAME_OVER_LIFTED_KEY = SET_KEY + ".game_over_lifted";
 	public static final String SET_ABOVE_CAP_KEY = SET_KEY + ".above_cap";
+	public static final String SET_HARDCORE_KEY = SET_KEY + ".hardcore";
 
 	private MaxHeartsCommand() {
 	}
@@ -46,11 +48,15 @@ public final class MaxHeartsCommand {
 
 	/**
 	 * Sets the value and reapplies it to every connected player (ordinary decrease rule). Refused
-	 * above the cap. 0 starts Game Over like a death; above 0 lifts it, changing no game mode.
+	 * in hardcore and above the cap. 0 starts Game Over like a death; above 0 lifts it, changing no game mode.
 	 * Replies show hearts and, since the op typed half-hearts, half-hearts too.
 	 */
 	private static int set(CommandContext<CommandSourceStack> context) {
 		MinecraftServer server = context.getSource().getServer();
+		if (Hardcore.isOn(server)) {
+			context.getSource().sendFailure(Component.translatable(SET_HARDCORE_KEY));
+			return 0;
+		}
 		int halfHearts = IntegerArgumentType.getInteger(context, "half_hearts");
 		int cap = TeamMaxHearts.cap(server);
 		if (halfHearts > cap) {
@@ -75,6 +81,10 @@ public final class MaxHeartsCommand {
 
 	private static int get(CommandContext<CommandSourceStack> context) {
 		MinecraftServer server = context.getSource().getServer();
+		if (Hardcore.isOn(server)) {
+			context.getSource().sendSuccess(() -> Component.translatable(GET_HARDCORE_KEY), false);
+			return 0;
+		}
 		MaxHearts value = TeamMaxHearts.get(server);
 		Component message = Component.translatable(
 				value.gameOver() ? GET_GAME_OVER_KEY : GET_KEY,

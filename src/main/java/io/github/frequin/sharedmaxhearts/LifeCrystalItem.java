@@ -28,6 +28,7 @@ public class LifeCrystalItem extends Item {
 	public static final String TOOLTIP_KEY = SharedMaxHearts.MOD_ID + ".life_crystal.tooltip";
 	public static final String USED_KEY = SharedMaxHearts.MOD_ID + ".life_crystal.used";
 	public static final String AT_CAP_KEY = SharedMaxHearts.MOD_ID + ".life_crystal.at_cap";
+	public static final String HARDCORE_KEY = SharedMaxHearts.MOD_ID + ".life_crystal.hardcore";
 
 	public LifeCrystalItem(Properties properties) {
 		super(properties);
@@ -68,9 +69,12 @@ public class LifeCrystalItem extends Item {
 	/**
 	 * Why the Life Crystal cannot be used now, or null if it can. Works on both sides: the server reads
 	 * the world value and the gamerule, the client their synced copies (unknown yet: let the server decide).
-	 * In Game Over it is refused without a message.
+	 * In hardcore the Life Crystal is inactive; in Game Over it is refused without a message.
 	 */
 	static @Nullable Refusal refusal(Level level) {
+		if (Hardcore.isOn(level)) {
+			return new Refusal(Optional.of(Component.translatable(HARDCORE_KEY)));
+		}
 		MaxHearts current;
 		Integer cap;
 		if (level.isClientSide()) {

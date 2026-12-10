@@ -2,7 +2,12 @@
   "required": true,
   "package": "io.github.frequin.sharedmaxhearts.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [],
+  "mixins": [
+    "RecipeManagerMixin",
+    "RecipeMapMixin",
+    "ServerRecipeBookMixin",
+    "StonecutterMenuMixin"
+  ],
   "client": [
     "DeathScreenMixin"
   ],
