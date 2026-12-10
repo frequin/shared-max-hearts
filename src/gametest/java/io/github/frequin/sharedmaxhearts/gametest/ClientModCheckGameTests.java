@@ -9,6 +9,7 @@ import io.netty.channel.embedded.EmbeddedChannel;
 
 import net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents;
 import net.fabricmc.fabric.impl.networking.RegistrationPayload;
+import net.fabricmc.fabric.impl.registry.sync.packet.RegistrySyncPayload;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -48,7 +49,8 @@ public class ClientModCheckGameTests {
 	@GameTest
 	public void aClientWithTheModConnectsNormally(GameTestHelper helper) {
 		FakeClient client = FakeClient.connect(helper, "ModdedClient");
-		client.announceChannels(List.of(ClientModCheck.HelloPayload.TYPE.id()));
+		// Fabric API's registry sync channel too: with our item registered, Fabric kicks clients that lack it.
+		client.announceChannels(List.of(ClientModCheck.HelloPayload.TYPE.id(), RegistrySyncPayload.ID.id()));
 
 		client.startConfiguration(helper);
 

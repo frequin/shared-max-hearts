@@ -15,5 +15,9 @@
   "gamerule.shared_max_hearts.death_loss_hard": "Cœurs max perdus par mort en difficile (demi-cœurs)",
   "gamerule.shared_max_hearts.death_loss_hard.description": "Demi-cœurs de Cœurs max communs perdus à chaque mort en difficile (0 = aucune perte)",
   "shared_max_hearts.command.set": "Cœurs max fixés à %s (%s en demi-cœurs)",
-  "shared_max_hearts.command.set.above_cap": "Valeur au-dessus du plafond : %s (%s en demi-cœurs)"
+  "shared_max_hearts.command.set.above_cap": "Valeur au-dessus du plafond : %s (%s en demi-cœurs)",
+  "item.shared_max_hearts.life_crystal": "Cristal de vie",
+  "shared_max_hearts.life_crystal.tooltip": "Maintenir clic droit : +1 Cœur max pour toute l'équipe",
+  "shared_max_hearts.life_crystal.used": "%s a utilisé un Cristal de vie : Cœurs max %s → %s",
+  "shared_max_hearts.life_crystal.at_cap": "Cœurs max déjà au plafond"
 }
