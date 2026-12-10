@@ -46,6 +46,9 @@ public final class DeathLoss {
 		TeamMaxHearts.set(server, after);
 		Change change = new Change(before.halfHearts(), after.halfHearts());
 		HeartsText.broadcastChange(player, CHAT_KEY, change.before(), change.after());
+		if (after.halfHearts() == 0) {
+			GameOver.begin(server);
+		}
 		return Optional.of(change);
 	}
 

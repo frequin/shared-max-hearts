@@ -57,6 +57,9 @@ public class MaxHeartsGameTests {
 
 		reset(server, 20, 15);
 		helper.assertValueEqual(runGet(server), "Max Hearts: 7.5 / 10", "/maxhearts get at 7.5");
+
+		TeamMaxHearts.set(server, new MaxHearts(0, true));
+		helper.assertValueEqual(runGet(server), "Max Hearts: 0 / 10 (Game Over)", "/maxhearts get in Game Over");
 		reset(server, 20, 20);
 		helper.succeed();
 	}

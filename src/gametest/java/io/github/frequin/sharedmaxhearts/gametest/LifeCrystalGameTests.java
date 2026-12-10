@@ -151,6 +151,26 @@ public class LifeCrystalGameTests {
 	}
 
 	@GameTest
+	public void duringGameOverTheCrystalIsRefusedWithoutMessage(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		server.getGameRules().set(ModGameRules.MAX_HEARTS, 20, server);
+		ListeningPlayer alex = ListeningPlayer.join(helper, "Alex");
+		TeamMaxHearts.set(server, new MaxHearts(0, true));
+		alex.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.LIFE_CRYSTAL, 2));
+
+		InteractionResult started = alex.useCrystal(helper);
+		alex.finishUsing(helper); // even if a use got through
+
+		helper.assertTrue(started instanceof InteractionResult.Fail, "the use was not refused: " + started);
+		helper.assertValueEqual(alex.player.getMainHandItem().getCount(), 2, "crystals left");
+		helper.assertValueEqual(TeamMaxHearts.get(server), new MaxHearts(0, true), "Max Hearts");
+		helper.assertTrue(alex.actionBar.isEmpty(), "a refusal message was shown: " + alex.actionBar);
+		reset(server, 20, 20);
+		server.getPlayerList().remove(alex.player);
+		helper.succeed();
+	}
+
+	@GameTest
 	public void halfAHeartBelowTheCapTheCrystalReachesTheCapAndIsUsedUp(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
 		reset(server, 20, 19);

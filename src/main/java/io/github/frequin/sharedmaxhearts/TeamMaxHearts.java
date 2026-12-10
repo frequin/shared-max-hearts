@@ -28,8 +28,8 @@ public final class TeamMaxHearts {
 	}
 
 	/**
-	 * Brings the value down to the cap if it is above, as an ordinary lowering (no death message).
-	 * A value at or under the cap is kept.
+	 * Brings the value down to the cap if it is above, as an ordinary lowering (no death message,
+	 * no Game Over since the cap is at least 1). A value at or under the cap is kept.
 	 */
 	static void lowerToCap(MinecraftServer server, int cap) {
 		MaxHearts current = get(server);
@@ -76,7 +76,7 @@ public final class TeamMaxHearts {
 		if (maxHealth == null) {
 			return;
 		}
-		// The attribute cannot go below 1.
+		// The attribute cannot go below 1; at 0 the world is in Game Over and players are spectators.
 		maxHealth.setBaseValue(Math.max(1, value.halfHearts()));
 		if (player.getHealth() > player.getMaxHealth()) {
 			player.setHealth(player.getMaxHealth());

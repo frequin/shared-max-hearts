@@ -53,6 +53,10 @@ public class CapChangeGameTests {
 		runCommand(server, "gamerule shared_max_hearts:max_hearts 10");
 		helper.assertValueEqual(TeamMaxHearts.get(server), new MaxHearts(10, false), "value equal to the new cap");
 
+		TeamMaxHearts.set(server, new MaxHearts(0, true));
+		runCommand(server, "gamerule shared_max_hearts:max_hearts 1");
+		helper.assertValueEqual(TeamMaxHearts.get(server), new MaxHearts(0, true), "Game Over untouched");
+
 		restore(server);
 		helper.succeed();
 	}

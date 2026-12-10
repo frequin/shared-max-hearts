@@ -14,9 +14,9 @@ public final class LifeCrystal {
 	private LifeCrystal() {
 	}
 
-	/** The Max Hearts after using a Life Crystal, or empty when the use is refused (at or above the cap). */
+	/** The Max Hearts after using a Life Crystal, or empty when the use is refused (at or above the cap, or in Game Over). */
 	public static Optional<MaxHearts> use(MaxHearts current, int cap) {
-		if (current.halfHearts() >= cap) {
+		if (current.gameOver() || current.halfHearts() >= cap) {
 			return Optional.empty();
 		}
 		return Optional.of(new MaxHearts(Math.min(cap, current.halfHearts() + GAIN), false));

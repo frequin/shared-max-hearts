@@ -68,6 +68,7 @@ public class LifeCrystalItem extends Item {
 	/**
 	 * Why the Life Crystal cannot be used now, or null if it can. Works on both sides: the server reads
 	 * the world value and the gamerule, the client their synced copies (unknown yet: let the server decide).
+	 * In Game Over it is refused without a message.
 	 */
 	static @Nullable Refusal refusal(Level level) {
 		MaxHearts current;
@@ -82,10 +83,10 @@ public class LifeCrystalItem extends Item {
 		if (current == null || cap == null || LifeCrystal.use(current, cap).isPresent()) {
 			return null;
 		}
-		return new Refusal(Optional.of(Component.translatable(AT_CAP_KEY)));
+		return new Refusal(current.gameOver() ? Optional.empty() : Optional.of(Component.translatable(AT_CAP_KEY)));
 	}
 
-	/** A refused use, and what the player is told on the action bar. */
+	/** A refused use, and what the player is told on the action bar (nothing in Game Over). */
 	record Refusal(Optional<Component> message) {
 
 		void tell(ServerPlayer player) {

@@ -18,7 +18,10 @@ public final class MaxHeartsCommand {
 
 	private static final String KEY = SharedMaxHearts.MOD_ID + ".command";
 	public static final String GET_KEY = KEY + ".get";
+	public static final String GET_GAME_OVER_KEY = GET_KEY + ".game_over";
 	public static final String SET_KEY = KEY + ".set";
+	public static final String SET_GAME_OVER_KEY = SET_KEY + ".game_over";
+	public static final String SET_GAME_OVER_LIFTED_KEY = SET_KEY + ".game_over_lifted";
 	public static final String SET_ABOVE_CAP_KEY = SET_KEY + ".above_cap";
 
 	private MaxHeartsCommand() {
@@ -43,7 +46,8 @@ public final class MaxHeartsCommand {
 
 	/**
 	 * Sets the value and reapplies it to every connected player (ordinary decrease rule). Refused
-	 * above the cap. Replies show hearts and, since the op typed half-hearts, half-hearts too.
+	 * above the cap. 0 starts Game Over like a death; above 0 lifts it, changing no game mode.
+	 * Replies show hearts and, since the op typed half-hearts, half-hearts too.
 	 */
 	private static int set(CommandContext<CommandSourceStack> context) {
 		MinecraftServer server = context.getSource().getServer();
@@ -53,8 +57,18 @@ public final class MaxHeartsCommand {
 			context.getSource().sendFailure(Component.translatable(SET_ABOVE_CAP_KEY, HeartsText.hearts(cap), cap));
 			return 0;
 		}
-		TeamMaxHearts.set(server, new MaxHearts(halfHearts, false));
-		Component message = Component.translatable(SET_KEY, HeartsText.hearts(halfHearts), halfHearts);
+		boolean wasOver = TeamMaxHearts.get(server).gameOver();
+		String key;
+		if (halfHearts == 0) {
+			if (!wasOver) {
+				GameOver.begin(server);
+			}
+			key = SET_GAME_OVER_KEY;
+		} else {
+			TeamMaxHearts.set(server, new MaxHearts(halfHearts, false));
+			key = wasOver ? SET_GAME_OVER_LIFTED_KEY : SET_KEY;
+		}
+		Component message = Component.translatable(key, HeartsText.hearts(halfHearts), halfHearts);
 		context.getSource().sendSuccess(() -> message, true);
 		return 1;
 	}
@@ -62,7 +76,8 @@ public final class MaxHeartsCommand {
 	private static int get(CommandContext<CommandSourceStack> context) {
 		MinecraftServer server = context.getSource().getServer();
 		MaxHearts value = TeamMaxHearts.get(server);
-		Component message = Component.translatable(GET_KEY,
+		Component message = Component.translatable(
+				value.gameOver() ? GET_GAME_OVER_KEY : GET_KEY,
 				HeartsText.hearts(value.halfHearts()),
 				HeartsText.hearts(TeamMaxHearts.cap(server)));
 		context.getSource().sendSuccess(() -> message, false);

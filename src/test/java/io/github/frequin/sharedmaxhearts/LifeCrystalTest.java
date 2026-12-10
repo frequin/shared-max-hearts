@@ -29,4 +29,9 @@ class LifeCrystalTest {
 	void aboveTheCapItIsRefused() {
 		assertTrue(LifeCrystal.use(new MaxHearts(22, false), 20).isEmpty());
 	}
+
+	@Test
+	void inGameOverItIsRefused() {
+		assertTrue(LifeCrystal.use(new MaxHearts(0, true), 20).isEmpty());
+	}
 }
