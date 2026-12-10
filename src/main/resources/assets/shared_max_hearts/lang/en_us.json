@@ -1,4 +1,5 @@
 {
+  "shared_max_hearts.disconnect.missing_mod": "This server requires the Shared Max Hearts mod on your client.",
   "gamerule.shared_max_hearts.max_hearts": "Max Hearts cap (half-hearts)",
   "gamerule.shared_max_hearts.max_hearts.description": "Cap of the shared Max Hearts, and starting value of a new world, in half-hearts",
   "shared_max_hearts.hearts.whole": "%s",

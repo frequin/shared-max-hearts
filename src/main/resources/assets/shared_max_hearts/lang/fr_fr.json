@@ -1,4 +1,5 @@
 {
+  "shared_max_hearts.disconnect.missing_mod": "Ce serveur nécessite le mod Shared Max Hearts sur votre client.",
   "gamerule.shared_max_hearts.max_hearts": "Plafond des Cœurs max (demi-cœurs)",
   "gamerule.shared_max_hearts.max_hearts.description": "Plafond des Cœurs max communs, et valeur de départ d'un nouveau monde, en demi-cœurs",
   "shared_max_hearts.hearts.whole": "%s",

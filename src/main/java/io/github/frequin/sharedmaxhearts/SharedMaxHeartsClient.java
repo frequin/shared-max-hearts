@@ -6,6 +6,7 @@ public class SharedMaxHeartsClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		ClientModCheckClient.register();
 	}
 
 }
