@@ -7,6 +7,7 @@
   "shared_max_hearts.command.get": "Max Hearts: %s / %s",
   "shared_max_hearts.command.get.game_over": "Max Hearts: %s / %s (Game Over)",
   "shared_max_hearts.death.chat": "%s died: Max Hearts %s → %s",
+  "shared_max_hearts.death.screen": "Max Hearts: %s (−%s)",
   "gamerule.shared_max_hearts.death_loss_peaceful": "Max Hearts lost per death in Peaceful (half-hearts)",
   "gamerule.shared_max_hearts.death_loss_peaceful.description": "Half-hearts of shared Max Hearts lost per death in Peaceful (0 = no loss)",
   "gamerule.shared_max_hearts.death_loss_easy": "Max Hearts lost per death in Easy (half-hearts)",

@@ -3,7 +3,9 @@
   "package": "io.github.frequin.sharedmaxhearts.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [],
-  "client": [],
+  "client": [
+    "DeathScreenMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

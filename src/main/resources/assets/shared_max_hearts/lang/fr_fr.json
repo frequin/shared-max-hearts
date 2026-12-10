@@ -7,6 +7,7 @@
   "shared_max_hearts.command.get": "Cœurs max : %s / %s",
   "shared_max_hearts.command.get.game_over": "Cœurs max : %s / %s (partie terminée)",
   "shared_max_hearts.death.chat": "%s est mort : Cœurs max %s → %s",
+  "shared_max_hearts.death.screen": "Cœurs max : %s (−%s)",
   "gamerule.shared_max_hearts.death_loss_peaceful": "Cœurs max perdus par mort en paisible (demi-cœurs)",
   "gamerule.shared_max_hearts.death_loss_peaceful.description": "Demi-cœurs de Cœurs max communs perdus à chaque mort en paisible (0 = aucune perte)",
   "gamerule.shared_max_hearts.death_loss_easy": "Cœurs max perdus par mort en facile (demi-cœurs)",

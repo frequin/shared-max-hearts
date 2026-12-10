@@ -26,7 +26,7 @@ public final class DeathLoss {
 	static void register() {
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (entity instanceof ServerPlayer player) {
-				onDeath(player);
+				onDeath(player).ifPresent(change -> DeathScreenLine.send(player, change));
 			}
 		});
 	}

@@ -13,6 +13,7 @@
       "io.github.frequin.sharedmaxhearts.gametest.MaxHeartsSetGameTests",
       "io.github.frequin.sharedmaxhearts.gametest.CapChangeGameTests",
       "io.github.frequin.sharedmaxhearts.gametest.GameOverGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.DeathScreenLineGameTests",
       "io.github.frequin.sharedmaxhearts.gametest.LifeCrystalGameTests"
     ]
   },

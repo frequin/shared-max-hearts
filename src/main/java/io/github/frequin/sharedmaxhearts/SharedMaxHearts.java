@@ -19,6 +19,7 @@ public class SharedMaxHearts implements ModInitializer {
 		MaxHeartsCommand.register();
 		DeathLoss.register();
 		PlayerArrival.register();
+		DeathScreenLine.register();
 		ModItems.register();
 		MaxHeartsCapAttachment.register();
 		LOGGER.info("Shared Max Hearts loaded");
