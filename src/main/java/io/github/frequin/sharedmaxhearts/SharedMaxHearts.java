@@ -12,6 +12,11 @@ public class SharedMaxHearts implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModGameRules.register();
+		MaxHeartsAttachment.register();
+		TeamMaxHearts.register();
+		MaxHeartsCommand.register();
+		PlayerArrival.register();
 		LOGGER.info("Shared Max Hearts loaded");
 	}
 

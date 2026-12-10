@@ -1,1 +1,7 @@
-{}
+{
+  "gamerule.shared_max_hearts.max_hearts": "Plafond des Cœurs max (demi-cœurs)",
+  "gamerule.shared_max_hearts.max_hearts.description": "Plafond des Cœurs max communs, et valeur de départ d'un nouveau monde, en demi-cœurs",
+  "shared_max_hearts.hearts.whole": "%s",
+  "shared_max_hearts.hearts.half": "%s,5",
+  "shared_max_hearts.command.get": "Cœurs max : %s / %s"
+}
