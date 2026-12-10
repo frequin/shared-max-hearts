@@ -4,5 +4,14 @@
   "gamerule.shared_max_hearts.max_hearts.description": "Plafond des Cœurs max communs, et valeur de départ d'un nouveau monde, en demi-cœurs",
   "shared_max_hearts.hearts.whole": "%s",
   "shared_max_hearts.hearts.half": "%s,5",
-  "shared_max_hearts.command.get": "Cœurs max : %s / %s"
+  "shared_max_hearts.command.get": "Cœurs max : %s / %s",
+  "shared_max_hearts.death.chat": "%s est mort : Cœurs max %s → %s",
+  "gamerule.shared_max_hearts.death_loss_peaceful": "Cœurs max perdus par mort en paisible (demi-cœurs)",
+  "gamerule.shared_max_hearts.death_loss_peaceful.description": "Demi-cœurs de Cœurs max communs perdus à chaque mort en paisible (0 = aucune perte)",
+  "gamerule.shared_max_hearts.death_loss_easy": "Cœurs max perdus par mort en facile (demi-cœurs)",
+  "gamerule.shared_max_hearts.death_loss_easy.description": "Demi-cœurs de Cœurs max communs perdus à chaque mort en facile (0 = aucune perte)",
+  "gamerule.shared_max_hearts.death_loss_normal": "Cœurs max perdus par mort en normal (demi-cœurs)",
+  "gamerule.shared_max_hearts.death_loss_normal.description": "Demi-cœurs de Cœurs max communs perdus à chaque mort en normal (0 = aucune perte)",
+  "gamerule.shared_max_hearts.death_loss_hard": "Cœurs max perdus par mort en difficile (demi-cœurs)",
+  "gamerule.shared_max_hearts.death_loss_hard.description": "Demi-cœurs de Cœurs max communs perdus à chaque mort en difficile (0 = aucune perte)"
 }

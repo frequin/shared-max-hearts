@@ -23,4 +23,9 @@ public record MaxHearts(int halfHearts, boolean gameOver) {
 	public static MaxHearts startingAt(int cap) {
 		return new MaxHearts(CAP_BOUNDS.clamp(cap), false);
 	}
+
+	/** The value after losing {@code loss} half-hearts, floored at 0. Game Over is not decided here. */
+	public MaxHearts minus(int loss) {
+		return new MaxHearts(Math.max(0, halfHearts - loss), gameOver);
+	}
 }

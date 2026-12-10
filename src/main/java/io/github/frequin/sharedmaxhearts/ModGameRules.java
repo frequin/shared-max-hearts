@@ -20,6 +20,13 @@ public final class ModGameRules {
 	/** The cap, and the starting value of a new world. */
 	public static final GameRule<Integer> MAX_HEARTS = boundedInteger("max_hearts", MaxHearts.DEFAULT_CAP, MaxHearts.CAP_BOUNDS);
 
+	/** Max Hearts lost per death, by difficulty at the moment of death (0 = death without loss). */
+	private static final IntBounds DEATH_LOSS_BOUNDS = new IntBounds(0, 40);
+	public static final GameRule<Integer> DEATH_LOSS_PEACEFUL = boundedInteger("death_loss_peaceful", 1, DEATH_LOSS_BOUNDS);
+	public static final GameRule<Integer> DEATH_LOSS_EASY = boundedInteger("death_loss_easy", 1, DEATH_LOSS_BOUNDS);
+	public static final GameRule<Integer> DEATH_LOSS_NORMAL = boundedInteger("death_loss_normal", 2, DEATH_LOSS_BOUNDS);
+	public static final GameRule<Integer> DEATH_LOSS_HARD = boundedInteger("death_loss_hard", 4, DEATH_LOSS_BOUNDS);
+
 	private ModGameRules() {
 	}
 

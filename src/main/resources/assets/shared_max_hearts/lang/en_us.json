@@ -4,5 +4,14 @@
   "gamerule.shared_max_hearts.max_hearts.description": "Cap of the shared Max Hearts, and starting value of a new world, in half-hearts",
   "shared_max_hearts.hearts.whole": "%s",
   "shared_max_hearts.hearts.half": "%s.5",
-  "shared_max_hearts.command.get": "Max Hearts: %s / %s"
+  "shared_max_hearts.command.get": "Max Hearts: %s / %s",
+  "shared_max_hearts.death.chat": "%s died: Max Hearts %s → %s",
+  "gamerule.shared_max_hearts.death_loss_peaceful": "Max Hearts lost per death in Peaceful (half-hearts)",
+  "gamerule.shared_max_hearts.death_loss_peaceful.description": "Half-hearts of shared Max Hearts lost per death in Peaceful (0 = no loss)",
+  "gamerule.shared_max_hearts.death_loss_easy": "Max Hearts lost per death in Easy (half-hearts)",
+  "gamerule.shared_max_hearts.death_loss_easy.description": "Half-hearts of shared Max Hearts lost per death in Easy (0 = no loss)",
+  "gamerule.shared_max_hearts.death_loss_normal": "Max Hearts lost per death in Normal (half-hearts)",
+  "gamerule.shared_max_hearts.death_loss_normal.description": "Half-hearts of shared Max Hearts lost per death in Normal (0 = no loss)",
+  "gamerule.shared_max_hearts.death_loss_hard": "Max Hearts lost per death in Hard (half-hearts)",
+  "gamerule.shared_max_hearts.death_loss_hard.description": "Half-hearts of shared Max Hearts lost per death in Hard (0 = no loss)"
 }
