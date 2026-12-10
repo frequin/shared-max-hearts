@@ -1,6 +1,6 @@
 # Shared Max Hearts
 
-La spec qui fait foi est `docs/spec.md`. Le vocabulaire du domaine est dans `GLOSSARY.md`.
+The domain vocabulary is in `GLOSSARY.md`, the decisions in `docs/adr/`.
 
 ## Agent skills
 
