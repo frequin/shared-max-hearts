@@ -13,5 +13,7 @@
   "gamerule.shared_max_hearts.death_loss_normal": "Cœurs max perdus par mort en normal (demi-cœurs)",
   "gamerule.shared_max_hearts.death_loss_normal.description": "Demi-cœurs de Cœurs max communs perdus à chaque mort en normal (0 = aucune perte)",
   "gamerule.shared_max_hearts.death_loss_hard": "Cœurs max perdus par mort en difficile (demi-cœurs)",
-  "gamerule.shared_max_hearts.death_loss_hard.description": "Demi-cœurs de Cœurs max communs perdus à chaque mort en difficile (0 = aucune perte)"
+  "gamerule.shared_max_hearts.death_loss_hard.description": "Demi-cœurs de Cœurs max communs perdus à chaque mort en difficile (0 = aucune perte)",
+  "shared_max_hearts.command.set": "Cœurs max fixés à %s (%s en demi-cœurs)",
+  "shared_max_hearts.command.set.above_cap": "Valeur au-dessus du plafond : %s (%s en demi-cœurs)"
 }
