@@ -28,4 +28,9 @@ public record MaxHearts(int halfHearts, boolean gameOver) {
 	public MaxHearts minus(int loss) {
 		return new MaxHearts(Math.max(0, halfHearts - loss), gameOver);
 	}
+
+	/** This value brought down to the cap if above it; a value at or under the cap is kept. */
+	public MaxHearts cappedAt(int cap) {
+		return halfHearts > cap ? new MaxHearts(cap, gameOver) : this;
+	}
 }

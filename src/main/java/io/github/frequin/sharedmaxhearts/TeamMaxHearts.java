@@ -1,6 +1,7 @@
 package io.github.frequin.sharedmaxhearts;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.gamerule.v1.GameRuleEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -12,7 +13,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
  *
  * <p>Every change goes through {@link #set}, which stores the value (saved and synced) and
  * reapplies it to all connected players. Players also get it on join and on respawn
- * ({@link PlayerArrival}).
+ * ({@link PlayerArrival}). Lowering the cap below the value brings the value down to it; raising
+ * the cap changes nothing.
  */
 public final class TeamMaxHearts {
 
@@ -21,6 +23,20 @@ public final class TeamMaxHearts {
 
 	static void register() {
 		ServerLifecycleEvents.SERVER_STARTED.register(TeamMaxHearts::get); // a new world stores its starting value
+		GameRuleEvents.changeCallback(ModGameRules.MAX_HEARTS).register((newCap, server) ->
+				lowerToCap(server, ModGameRules.clamp(ModGameRules.MAX_HEARTS, newCap)));
+	}
+
+	/**
+	 * Brings the value down to the cap if it is above, as an ordinary lowering (no death message).
+	 * A value at or under the cap is kept.
+	 */
+	static void lowerToCap(MinecraftServer server, int cap) {
+		MaxHearts current = get(server);
+		MaxHearts capped = current.cappedAt(cap);
+		if (!capped.equals(current)) {
+			set(server, capped);
+		}
 	}
 
 	/** The cap ({@code max_hearts} gamerule), brought back to its bounds. */

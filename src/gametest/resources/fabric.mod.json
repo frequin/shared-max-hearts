@@ -10,7 +10,8 @@
       "io.github.frequin.sharedmaxhearts.gametest.MaxHeartsGameTests",
       "io.github.frequin.sharedmaxhearts.gametest.ClientModCheckGameTests",
       "io.github.frequin.sharedmaxhearts.gametest.DeathLossGameTests",
-      "io.github.frequin.sharedmaxhearts.gametest.MaxHeartsSetGameTests"
+      "io.github.frequin.sharedmaxhearts.gametest.MaxHeartsSetGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.CapChangeGameTests"
     ]
   },
   "depends": {
