@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:crying_obsidian",
+  "result": {
+    "id": "shared_max_hearts:life_crystal"
+  }
+}

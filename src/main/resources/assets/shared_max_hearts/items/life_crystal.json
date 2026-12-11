@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "shared_max_hearts:item/life_crystal"
+  }
+}

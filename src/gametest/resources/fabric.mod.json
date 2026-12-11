@@ -6,7 +6,19 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
-      "io.github.frequin.sharedmaxhearts.gametest.SmokeGameTests"
+      "io.github.frequin.sharedmaxhearts.gametest.SmokeGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.MaxHeartsGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.ClientModCheckGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.DeathLossGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.MaxHeartsSetGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.CapChangeGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.GameOverGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.DeathScreenLineGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.LifeCrystalGameTests",
+      "io.github.frequin.sharedmaxhearts.gametest.HardcoreGameTests"
+    ],
+    "main": [
+      "io.github.frequin.sharedmaxhearts.gametest.HardcoreTestEnvironment"
     ]
   },
   "depends": {

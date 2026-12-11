@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": "minecraft:gold_ingot",
+    "A": "minecraft:amethyst_shard",
+    "P": "minecraft:enchanted_golden_apple"
+  },
+  "pattern": [
+    "OAO",
+    "APA",
+    "OAO"
+  ],
+  "result": {
+    "id": "shared_max_hearts:life_crystal"
+  }
+}
