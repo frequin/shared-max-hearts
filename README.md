@@ -8,8 +8,6 @@ Shared Max Hearts is a Minecraft (Fabric) mod that replaces consequence-free dea
 - When the max hearts reach zero, it's Game Over: every player becomes a spectator until an operator runs `/maxhearts set`.
 - Inactive in Hardcore worlds.
 
-Status: in development.
-
 ## Requirements
 
 Minecraft 26.3 with [Fabric Loader](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api). Required on both the server and every client: a client without the mod is refused at login.
